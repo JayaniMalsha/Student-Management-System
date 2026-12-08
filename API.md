@@ -2,7 +2,7 @@
 
 - **Interactive Swagger UI**: `GET /api-docs`
 - **OpenAPI 3.0.3 JSON**: `GET /api/docs`
-- **Base URL**: `http://localhost:3000` (or your deployed URL)
+- **Base URL**: `http://localhost:3000` 
 
 ## Authentication
 
