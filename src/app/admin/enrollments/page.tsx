@@ -109,7 +109,10 @@ export default function AdminEnrollmentsPage() {
   }, [page, courseFilter, statusFilter]);
 
   useEffect(() => {
-    fetchEnrollments();
+    const timer = setTimeout(() => {
+      void fetchEnrollments();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchEnrollments]);
 
   useEffect(() => {
