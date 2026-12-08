@@ -152,7 +152,10 @@ export default function AdminStudentsPage() {
   }, [page, debouncedSearch, deptFilter, statusFilter, yearFilter]);
 
   useEffect(() => {
-    fetchStudents();
+    const timer = setTimeout(() => {
+      void fetchStudents();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchStudents]);
 
   function openCreateModal() {
@@ -288,7 +291,12 @@ export default function AdminStudentsPage() {
     if (deptFilter) params.set("department", deptFilter);
     if (statusFilter) params.set("status", statusFilter);
     if (yearFilter) params.set("yearLevel", yearFilter);
-    window.location.href = `/api/students/export?${params.toString()}`;
+    const link = document.createElement("a");
+    link.href = `/api/students/export?${params.toString()}`;
+    link.download = "students-export.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   return (

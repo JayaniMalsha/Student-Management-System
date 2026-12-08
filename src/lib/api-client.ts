@@ -52,7 +52,7 @@ export async function apiFetch<T>(
       return apiFetch<T>(input, init, false);
     }
     if (typeof window !== "undefined") {
-      window.location.href = "/login";
+      window.location.replace(new URL("/login", window.location.origin).toString());
     }
   }
 

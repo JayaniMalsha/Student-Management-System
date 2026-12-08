@@ -131,7 +131,10 @@ export default function AdminCoursesPage() {
   }, [page, debouncedSearch, deptFilter, statusFilter, semesterFilter]);
 
   useEffect(() => {
-    fetchCourses();
+    const timer = setTimeout(() => {
+      void fetchCourses();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchCourses]);
 
   function openCreateModal() {
@@ -234,7 +237,12 @@ export default function AdminCoursesPage() {
     if (deptFilter) params.set("department", deptFilter);
     if (statusFilter) params.set("status", statusFilter);
     if (semesterFilter) params.set("semester", semesterFilter);
-    window.location.href = `/api/courses/export?${params.toString()}`;
+    const link = document.createElement("a");
+    link.href = `/api/courses/export?${params.toString()}`;
+    link.download = "courses-export.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   return (

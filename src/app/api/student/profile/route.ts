@@ -40,10 +40,25 @@ export const GET = withErrorHandler(async (req: Request) => {
     .filter((e) => e.status !== "DROPPED")
     .reduce((sum, e) => sum + e.course.credits, 0);
 
-  const { enrollments: _enrollments, ...profile } = student;
-
   return ok({
-    profile,
+    profile: {
+      id: student.id,
+      userId: student.userId,
+      studentCode: student.studentCode,
+      firstName: student.firstName,
+      lastName: student.lastName,
+      phone: student.phone,
+      dateOfBirth: student.dateOfBirth,
+      gender: student.gender,
+      address: student.address,
+      department: student.department,
+      yearLevel: student.yearLevel,
+      status: student.status,
+      gpa: student.gpa,
+      createdAt: student.createdAt,
+      updatedAt: student.updatedAt,
+      user: student.user,
+    },
     stats: {
       enrolledCount,
       completedCount,
