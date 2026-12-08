@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     "Full-stack Student Management System with JWT authentication, role-based access control, course enrollments, and REST API.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
