@@ -89,7 +89,6 @@ The application will be available at:
 2. **Configure environment**:
    ```bash
    cp .env.example .env
-   # Update DATABASE_URL to point to your PostgreSQL instance
    ```
 
 3. **Run database migrations & seed**:
