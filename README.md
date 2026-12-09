@@ -141,6 +141,7 @@ https://student-management-system-779i.onrender.com/
 
 **OpenAPI JSON:**
 https://student-management-system-779i.onrender.com/api/docs
+
 ---
 
 ## Git Branching Workflow
