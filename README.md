@@ -124,7 +124,7 @@ The application will be available at:
      - `JWT_REFRESH_SECRET` = 64-char random hex string (`openssl rand -hex 32`)
      - `JWT_ACCESS_EXPIRES_IN` = `15m`
      - `JWT_REFRESH_EXPIRES_IN` = `7d`
-     - `NEXT_PUBLIC_APP_URL` = `https://your-app.Render.app`
+     - `NEXT_PUBLIC_APP_URL` = ` https://student-management-system-779i.onrender.com/`
      - `COOKIE_SECURE` = `true`
 4. **Run production migration & seed once** against your production `DATABASE_URL`:
    ```bash
