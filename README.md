@@ -113,26 +113,34 @@ The application will be available at:
 
 ---
 
-## Production Deployment (Vercel + PostgreSQL)
+## Production Deployment (Render + PostgreSQL)
 
 1. **Create a PostgreSQL database** on [Neon](https://neon.tech), [Supabase](https://supabase.com), or Prisma Postgres and copy the connection string (`DATABASE_URL`).
 2. **Push this repository to GitHub** (with `main`, `develop`, and `feature/*` branches).
-3. **Import the project in Vercel**:
-   - Add Environment Variables in Vercel Project Settings:
+3. **Import the project in Render**:
+   - Add Environment Variables in Render Project Settings:
      - `DATABASE_URL` = your production PostgreSQL URL
      - `JWT_ACCESS_SECRET` = 64-char random hex string (`openssl rand -hex 32`)
      - `JWT_REFRESH_SECRET` = 64-char random hex string (`openssl rand -hex 32`)
      - `JWT_ACCESS_EXPIRES_IN` = `15m`
      - `JWT_REFRESH_EXPIRES_IN` = `7d`
-     - `NEXT_PUBLIC_APP_URL` = `https://your-app.vercel.app`
+     - `NEXT_PUBLIC_APP_URL` = `https://your-app.Render.app`
      - `COOKIE_SECURE` = `true`
 4. **Run production migration & seed once** against your production `DATABASE_URL`:
    ```bash
    DATABASE_URL="your-prod-postgres-url" npx prisma migrate deploy
    DATABASE_URL="your-prod-postgres-url" npm run db:seed
    ```
-5. **Deploy**: Vercel runs `npm run build` (`prisma generate && next build`) and serves the live app.
+6. **Live Application**
 
+**Web Application:**
+https://student-management-system-779i.onrender.com/
+
+**Swagger API Documentation:**
+ https://student-management-system-779i.onrender.com/api-docs
+
+**OpenAPI JSON:**
+https://student-management-system-779i.onrender.com/api/docs
 ---
 
 ## Git Branching Workflow
